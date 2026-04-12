@@ -5,30 +5,18 @@
 	xsi:schemaLocation="http://mybatis.org/schema/mybatis-spring http://mybatis.org/schema/mybatis-spring-1.2.xsd
 		http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
 	
-	<!-- Root Context: defines shared resources visible to all other web components -->
-
-
-	<!-- 데이터베이스 연동을 위한 환경설정(JDBC설정) -->
 	<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
 		<property name="driverClassName" value="com.mysql.jdbc.Driver" />
-		<property name="url" value="jdbc:mysql://localhost:3306/springgreen2" />
+		<property name="url" value="jdbc:mysql://localhost:3306/springGreen2" />
 		<property name="username" value="root" />
 		<property name="password" value="1234" />
 	</bean>
 	
-	<!-- MyBatis SessionFactory 설정 -->
-	<bean id="sqlSessionFactoryBean" class="org.mybatis.spring.SqlSessionFactoryBean">
-		<property name="dataSource" ref="dataSource" />
-		<property name="mapperLocations" value="classpath:mappers/**/*Mapper.xml" />
-		<property name="typeAliasesPackage" value="com.spring.springGreen2.vo" />
+	<bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+		<property name="dataSource" ref="dataSource"/>
+		<property name="mapperLocations" value="classpath:mappers/**/*Mapper.xml"/>
 	</bean>
-	
-	<bean id="sqlSessionTemplate" class="org.mybatis.spring.SqlSessionTemplate">
-		<constructor-arg index="0" ref="sqlSessionFactoryBean" />
-	</bean>
-	
-	<!-- 매퍼파일의 정보를 읽어오기위한 설정 -->
-	<mybatis-spring:scan base-package="com.spring.springGreen2.dao"></mybatis-spring:scan>
 
-		
+	<mybatis-spring:scan base-package="com.spring.springGreen2.dao" />
+
 </beans>
