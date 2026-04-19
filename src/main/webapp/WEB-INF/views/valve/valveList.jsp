@@ -20,10 +20,10 @@
     </tr>
     <c:forEach var="v" items="${valves}">
       <tr>
-        <td>${v.model_name}</td>
-        <td>${v.valve_type}</td>
-        <td>${v.size_range}</td>
-        <td>${v.pressure_rating}</td>
+        <td>${v.modelName}</td>
+        <td>${v.modelName}</td>
+        <td>${v.sizeRange}</td>
+        <td>${v.pressureRating}</td>
       </tr>
     </c:forEach>
   </table>

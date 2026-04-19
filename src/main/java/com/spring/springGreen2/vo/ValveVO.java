@@ -4,11 +4,12 @@ import lombok.Data;
 
 @Data
 public class ValveVO {
-    private int valve_id;
-    private String model_name;  // 모델명 (예: KGC, KGV)
-    private String valve_type;  // 밸브 타입
-    private String size_range;  // 구경 범위
-    private String pressure_rating; // 압력 등급
+    private int valveId;
+    private String modelName;  // 모델명 (예: KGC, KGV)
+    private String valveType;  // 밸브 타입
+    private String sizeRange;  // 구경 범위
+    private String pressureRating; // 압력 등급
     private String features;    // 주요 특징
-    private String image_url;   // 제품 이미지 경로
+    private String imageUrl;   // 제품 이미지 경로
+    private String externalUrl; // 외부 컨피규레이터 URL 저장용
 }

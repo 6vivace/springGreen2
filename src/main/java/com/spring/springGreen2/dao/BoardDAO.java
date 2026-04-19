@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Mapper;
 public interface BoardDAO {
     void insert(BoardVO vo);
     List<BoardVO> list();
-    BoardVO detail(int board_id);
+    BoardVO detail(int boardId);
     void update(BoardVO vo);
-    void delete(int board_id);
+    void delete(int boardId);
 }

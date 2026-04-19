@@ -29,9 +29,9 @@
             <c:forEach var="seat" items="${seats}">
                 <tr>
                     <td class="text-primary fw-bold">${seat.code}</td>
-                    <td>${seat.name_ko}</td>
-                    <td class="text-muted">${seat.name_en != null ? seat.name_en : '-'}</td>
-                    <td>${seat.created_at}</td>
+                    <td>${seat.nameKo}</td>
+                    <td class="text-muted">${seat.nameEn != null ? seat.nameEn : '-'}</td>
+                    <td>${seat.createdAt}</td>
                 </tr>
             </c:forEach>
             <c:if test="${empty seats}">

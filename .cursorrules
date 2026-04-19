@@ -1,0 +1,31 @@
+# Project Context & Stack
+- Language: Java 11
+- Framework: Spring Framework 4.3.14.RELEASE (Legacy, Non-Boot)
+- Build Tool: Maven
+- Database: MySQL 5.1
+- ORM: MyBatis 3.5.19
+- Security: Spring Security 4.2.3
+- View: JSP (JSTL 1.2)
+- Library: Lombok 1.18.42, Jackson (for Ajax)
+
+# Coding Standards
+- Architecture: Controller-Service-DAO(or Mapper) 3-tier architecture.
+- Dependency Injection: Use @Autowired for field injection (common in Spring 4.x) or Constructor Injection.
+- Lombok: Use @Data, @Getter, @Setter, and @Slf4j for logging.
+- MyBatis: Use Interface-based Mappers with XML files.
+- Exception Handling: Use @ControllerAdvice and @ExceptionHandler for global error handling.
+- Validation: Use Hibernate Validator (@Valid) for server-side validation.
+- File Upload: Use Commons-io and Commons-fileupload.
+
+# Guidelines for AI (Cursor)
+- Response Language: Korean (한국어로 답변해줘).
+- All code must be compatible with Java 11 and Spring 4.3.14.
+- Avoid using Spring Boot specific annotations (e.g., @RestController, @Service with implicit constructor injection) unless confirmed.
+- Use Jackson for JSON responses in Ajax controllers.
+- Provide unit tests using JUnit 4 if requested.
+- If creating a new feature, provide both the Java code and the corresponding MyBatis XML mapping.
+
+# Formatting
+- Indentation: 4 spaces.
+- Variable Naming: camelCase.
+- Class Naming: PascalCase.

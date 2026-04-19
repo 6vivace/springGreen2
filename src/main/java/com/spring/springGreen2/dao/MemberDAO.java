@@ -9,4 +9,8 @@ public interface MemberDAO {
 	MemberVO findByLoginId(String loginId);
 
 	MemberVO findByEmail(String email);
+
+	int countByLoginId(String loginId);
+
+	int countByEmail(String email);
 }

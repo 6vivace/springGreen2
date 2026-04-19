@@ -10,11 +10,11 @@ import lombok.ToString;
 @Setter
 @ToString
 public class BoardVO {
-    private int board_id;
+    private int boardId;
     private String title;
     private String content;
     private String writer;
-    private Date reg_date;
-    private int view_count;
+    private Date regDate;
+    private int viewCount;
 
 }

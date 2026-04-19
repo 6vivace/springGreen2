@@ -14,7 +14,7 @@
 <p><br/></p>
 <div class="container">
   <c:forEach var="b" items="${list}">
-    <a href="${ctp}/board/detail?id=${b.board_id}">
+    <a href="${ctp}/board/detail?id=${b.boardId}">
         ${b.title}
     </a><br/>
 </c:forEach>

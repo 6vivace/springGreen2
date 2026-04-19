@@ -3,18 +3,18 @@
 
 <mapper namespace="com.spring.springGreen2.dao.ValveDAO">
   <select id="getValveList" resultType="com.spring.springGreen2.vo.ValveVO">
-      SELECT * FROM valve_products ORDER BY model_name ASC
+      SELECT * FROM valveProducts ORDER BY modelName ASC
   </select>
 
   <select id="getValveDetail" resultType="com.spring.springGreen2.vo.ValveVO">
-      SELECT * FROM valve_products WHERE valve_id = #{id}
+      SELECT * FROM valveProducts WHERE valveId = #{id}
   </select>
 
 	<select id="getSeatMaterials" resultType="com.spring.springGreen2.vo.SeatVO">
 	    SELECT 
-	    	id, code, name_ko, name_en, is_active, created_at, updated_at
-	    FROM seat_materials 
-	    WHERE is_active = 1
-	    ORDER BY name_ko ASC
+	    	id, code, nameKo, nameEn, isActive, createdAt, updatedAt
+	    FROM seatMaterials 
+	    WHERE isActive = 1
+	    ORDER BY nameKo ASC
 	</select>
 </mapper>

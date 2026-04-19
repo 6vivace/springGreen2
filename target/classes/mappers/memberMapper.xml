@@ -2,31 +2,37 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.spring.springGreen2.dao.MemberDAO">
 
-	<insert id="insertMember">
-		INSERT INTO members (login_id, password_hash, name, email)
-		VALUES (#{loginId}, #{passwordHash}, #{name}, #{email})
-	</insert>
+	<insert id="insertMember" parameterType="com.spring.springGreen2.vo.MemberVO">
+    INSERT INTO members (
+        loginId, password, name, nickName, email, 
+        photo, gender, birthday, tel, address, hobby, content
+    ) VALUES (
+        #{loginId}, #{password}, #{name}, #{nickName}, #{email}, 
+        #{photo}, #{gender}, #{birthday}, #{tel}, #{address}, #{hobby}, #{content}
+    )
+  </insert>
+
 
 	<select id="findByLoginId" resultType="com.spring.springGreen2.vo.MemberVO">
-		SELECT
-			id,
-			login_id AS loginId,
-			password_hash AS passwordHash,
-			name,
-			email,
-			joined_at AS joinedAt
+		SELECT idx, loginId, password, name, email, photo, startDate AS joinedAt
 		FROM members
-		WHERE login_id = #{loginId}
+		WHERE loginId = #{loginId}
 	</select>
 
 	<select id="findByEmail" resultType="com.spring.springGreen2.vo.MemberVO">
-		SELECT
-			id,
-			login_id AS loginId,
-			password_hash AS passwordHash,
-			name,
-			email,
-			joined_at AS joinedAt
+		SELECT idx, loginId, password, name, email, photo, startDate AS joinedAt
+		FROM members
+		WHERE email = #{email}
+	</select>
+
+	<select id="countByLoginId" resultType="int">
+		SELECT COUNT(*)
+		FROM members
+		WHERE loginId = #{loginId}
+	</select>
+
+	<select id="countByEmail" resultType="int">
+		SELECT COUNT(*)
 		FROM members
 		WHERE email = #{email}
 	</select>

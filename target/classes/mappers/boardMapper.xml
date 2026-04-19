@@ -11,21 +11,21 @@
     </insert>
 
     <select id="list" resultType="com.spring.springGreen2.vo.BoardVO">
-        SELECT * FROM board ORDER BY board_id DESC
+        SELECT * FROM board ORDER BY boardId DESC
     </select>
 
     <select id="detail" resultType="com.spring.springGreen2.vo.BoardVO">
-        SELECT * FROM board WHERE board_id = #{board_id}
+        SELECT * FROM board WHERE boardId = #{boardId}
     </select>
 
     <update id="update">
         UPDATE board 
         SET title=#{title}, content=#{content}
-        WHERE board_id=#{board_id}
+        WHERE boardId=#{boardId}
     </update>
 
     <delete id="delete">
-        DELETE FROM board WHERE board_id=#{board_id}
+        DELETE FROM board WHERE boardId=#{boardId}
     </delete>
 
 </mapper>
